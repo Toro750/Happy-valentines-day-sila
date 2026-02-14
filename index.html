@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sila | My Valentine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,600&family=Playfair+Display:wght@400;700&display=swap');
+
+        :root {
+            --luxury-red: #5e0b15;
+            --rose-gold: #b78a7d;
+            --gold: #d4af37;
+            --cream: #fffaf0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Luxury Background Animation --- */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: move-sparkle 10s linear infinite;
+        }
+
+        @keyframes move-sparkle {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        /* --- Header --- */
+        .header {
+            text-align: center;
+            z-index: 10;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin: 0;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        /* --- Interactive Luxury Box --- */
+        #gift-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .box-body {
+            width: 100%;
+            height: 100%;
+            background: var(--luxury-red);
+            border: 2px solid var(--gold);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .box-lid {
+            width: 110%;
+            height: 40px;
+            background: var(--luxury-red);
+            border: 2px solid var(--gold);
+            position: absolute;
+            top: -10px;
+            left: -5%;
+            z-index: 2;
+        }
+
+        .ribbon {
+            position: absolute;
+            background: var(--gold);
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .shake { animation: luxury-shake 0.4s ease-in-out; }
+
+        @keyframes luxury-shake {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05) rotate(2deg); }
+        }
+
+        /* --- Elegant Bouquet Reveal --- */
+        #bouquet-container {
+            display: none;
+            position: relative;
+            height: 350px;
+            text-align: center;
+            animation: revealBouquet 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .rose {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+
+        .flower-petal {
+            position: absolute;
+            background: var(--luxury-red);
+            width: 60px;
+            height: 60px;
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(-45deg);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            left: 20px;
+            top: 20px;
+        }
+
+        .petal-2 { transform: rotate(15deg) scale(0.8); background: #7b0d1d; }
+        .petal-3 { transform: rotate(-105deg) scale(0.8); background: #4a0810; }
+
+        .stem {
+            width: 4px;
+            height: 180px;
+            background: linear-gradient(to bottom, #1a331a, #0d1a0d);
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        /* --- Message Card --- */
+        #message-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 450px;
+            margin-top: -50px;
+            opacity: 0;
+            animation: fadeInUp 2s forwards 1s;
+        }
+
+        .luxury-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--cream);
+            font-style: italic;
+        }
+
+        .turkish {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Footer --- */
+        footer {
+            position: fixed;
+            bottom: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(-20px); } }
+        @keyframes revealBouquet { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>SILA</h1>
+    </div>
+
+    <div id="gift-section">
+        <div id="gift-box" onclick="openGift()">
+            <div class="box-lid"><div class="ribbon"></div></div>
+            <div class="box-body"><div class="ribbon"></div></div>
+        </div>
+        <p id="instruction" style="margin-top: 20px; letter-spacing: 2px; opacity: 0.6;">TAP TO UNVEIL</p>
+    </div>
+
+    <div id="bouquet-container">
+        <div class="rose">
+            <div class="flower-petal petal-1"></div>
+            <div class="flower-petal petal-2"></div>
+            <div class="flower-petal petal-3"></div>
+        </div>
+        <div class="stem"></div>
+    </div>
+
+    <div id="message-card">
+        <p class="luxury-text">
+            "You are my Valentine today, tomorrow, and every moment in between. 
+            Distance cannot dim the elegance of what we share."
+        </p>
+        <div class="turkish">Seni Çok Seviyorum</div>
+    </div>
+
+    <footer>Made with love by Catty</footer>
+
+    <script>
+        // Background particles
+        for (let i = 0; i < 50; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.width = Math.random() * 3 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(sparkle);
+        }
+
+        let taps = 0;
+        function openGift() {
+            taps++;
+            const box = document.getElementById('gift-box');
+            box.classList.remove('shake');
+            void box.offsetWidth; 
+            box.classList.add('shake');
+
+            if (taps === 3) {
+                document.getElementById('gift-section').style.transition = '0.5s';
+                document.getElementById('gift-section').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('gift-section').style.display = 'none';
+                    document.getElementById('bouquet-container').style.display = 'block';
+                    document.getElementById('message-card').style.display = 'block';
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
